@@ -1,0 +1,32 @@
+{
+  "instagram": {
+    "duration": 39.28,
+    "mean_volume_db": -20.7,
+    "scenes": [
+      "01-cover.png",
+      "02-body.png",
+      "03-body.png",
+      "04-body.png",
+      "05-body.png",
+      "06-conclusion.png",
+      "07-instagram-cta.png"
+    ],
+    "sha256": "89ca782f36167e49de0a610c27d430992d96cd4111a0d6c4f0e8549ee17d0f27",
+    "bytes": 1218967
+  },
+  "youtube": {
+    "duration": 39.19,
+    "mean_volume_db": -20.7,
+    "scenes": [
+      "01-cover.png",
+      "02-body.png",
+      "03-body.png",
+      "04-body.png",
+      "05-body.png",
+      "06-conclusion.png",
+      "07-youtube-cta.png"
+    ],
+    "sha256": "999d1a2ab76274161827a49377387e8184e225e009c4565aba753e55e28a540d",
+    "bytes": 1346410
+  }
+}
