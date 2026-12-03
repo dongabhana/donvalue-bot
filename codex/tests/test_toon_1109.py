@@ -3,7 +3,7 @@
 소유자 결정
   · 인스타(@dongabhana)를 「0년」 컷툰 계정으로 바꾼다. 돈값하나 본편은 유튜브에만 낸다.
   · 컷툰 한 화 = 15장. 공식 API 캐러셀은 10장까지라 릴스 영상으로 이어 붙여 올린다.
-  · 월·수·금 21:20 KST. 하루 한 화.
+  · 월~금 17:00 KST(2026-12-03~). 하루 한 화.
 """
 import json
 import re
@@ -163,8 +163,10 @@ class LaterEpisodes(unittest.TestCase):
 
 
 class Schedule(unittest.TestCase):
-    def test_only_mon_wed_fri_from_schedule(self):
-        self.assertEqual(toon.schedule_skip(at(2026, 11, 10, 21, 20), "schedule")[:2], "오늘")   # 화
+    def test_only_weekdays_from_schedule(self):
+        # 2026-12-03 월·수·금 → 월~금
+        self.assertEqual(toon.schedule_skip(at(2026, 11, 14, 21, 20), "schedule")[:2], "오늘")   # 토
+        self.assertEqual(toon.schedule_skip(at(2026, 11, 10, 17, 5), "schedule"), "")          # 화
         self.assertEqual(toon.schedule_skip(at(2026, 11, 9, 21, 25), "schedule"), "")          # 월
         self.assertIn("이릅", toon.schedule_skip(at(2026, 11, 9, 12, 0), "schedule"))
         self.assertEqual(toon.schedule_skip(at(2026, 11, 10, 9, 0), "workflow_dispatch"), "")
@@ -172,8 +174,8 @@ class Schedule(unittest.TestCase):
     def test_workflow_cron_matches_slots(self):
         wf = (ROOT / ".github/workflows/toon.yml").read_text(encoding="utf-8")
         crons = re.findall(r'cron: "([^"]+)"', wf)
-        self.assertEqual(crons[0], "0 8 * * 1,3,5")             # 17:00 KST = 08:00 UTC (2026-11-11)
-        self.assertEqual(set(toon.SLOTS), {0, 2, 4})
+        self.assertEqual(crons[0], "0 8 * * 1-5")             # 17:00 KST = 08:00 UTC (2026-11-11)
+        self.assertEqual(set(toon.SLOTS), {0, 1, 2, 3, 4})
         self.assertEqual(set(toon.SLOTS.values()), {(17, 0)})
 
     def test_one_episode_a_day(self):

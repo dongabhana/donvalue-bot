@@ -31,7 +31,7 @@ class DecideTests(unittest.TestCase):
         self.assertEqual([wf for _, wf, _, _ in C.JOBS], ["post.yml", "toon.yml"])
 
     def test_toon_sleeps_through_non_posting_days(self):
-        # 목 22:00 → 다음 컷툰 슬롯은 금 17:00, 토 아침 → 월 17:00 (2026-11-11 21:20 → 17:00)
+        # 목 22:00 → 다음 컷툰 슬롯은 금 17:00, 토 아침 → 월 17:00 (2026-11-11 21:20 → 17:00, 2026-12-03 월~금)
         act, wait = C.decide(at(2026, 10, 15, 22, 0), False, False, None, C.TOON_SLOTS)
         self.assertEqual(act, "sleep_until_slot")
         self.assertEqual(wait, int((at(2026, 10, 16, 17, 0) - at(2026, 10, 15, 22, 0)).total_seconds()))
@@ -71,7 +71,7 @@ class DecideTests(unittest.TestCase):
 
 
 class LoopTests(unittest.TestCase):
-    """main(): 슬롯마다 본편(post.yml)·컷툰(toon.yml, 월·수·금)을 한 번씩 쏘고, 시간이 다 되면 넘긴다.
+    """main(): 슬롯마다 본편(post.yml)·컷툰(toon.yml, 월~금)을 한 번씩 쏘고, 시간이 다 되면 넘긴다.
 
     2026-11-09: 스하리(threads-micro.yml)는 시계에서 뺐다(인스타·쓰레드가 0년 컷툰 계정으로 바뀜)."""
 
@@ -118,10 +118,12 @@ class LoopTests(unittest.TestCase):
         post = [t for w, t in fired if w == "post.yml"]
         self.assertEqual(post, [at(2026, 10, 15, 21, 20)])
 
-    def test_thursday_fires_post_only_then_hands_off(self):
+    def test_thursday_catches_up_toon_then_post(self):
+        # 2026-12-03 컷툰 월~금: 목 19:00 시작이면 17:00 컷툰을 따라잡아 바로 쏘고, 본편은 21:20.
         fired = [f for f in self.run_loop(at(2026, 10, 15, 19, 0)) if f[0] != "tts-prewarm.yml"]
-        self.assertEqual([w for w, _ in fired], ["post.yml", "publish-clock.yml"])   # 목요일은 컷툰 없음
-        self.assertEqual(fired[0][1], at(2026, 10, 15, 21, 20))
+        self.assertEqual([w for w, _ in fired], ["toon.yml", "post.yml", "publish-clock.yml"])
+        self.assertEqual(fired[0][1], at(2026, 10, 15, 19, 0))
+        self.assertEqual(fired[1][1], at(2026, 10, 15, 21, 20))
 
     def test_friday_fires_post_then_toon(self):
         fired = [f for f in self.run_loop(at(2026, 10, 16, 14, 0)) if f[0] != "tts-prewarm.yml"]

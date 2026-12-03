@@ -9,7 +9,7 @@
 
 | 채널 | 내용 | 언제 (KST) | 코드 |
 |---|---|---|---|
-| 인스타 @dongabhana | **「0년」 컷툰 전용.** `toon/epNN/` 그림을 이어 붙인 세로 릴스 | **월·수·금 17:00** (보조 크론 18·19시) | `.github/workflows/toon.yml`, `src/toon.py`, `tools/publish_clock.py`의 `TOON_SLOTS` |
+| 인스타 @dongabhana | **「0년」 컷툰 전용.** `toon/epNN/` 그림을 이어 붙인 세로 릴스 | **월~금 17:00** (2026-12-03~, 보조 크론 18·19시) | `.github/workflows/toon.yml`, `src/toon.py`, `tools/publish_clock.py`의 `TOON_SLOTS` |
 | 유튜브 「돈값하나」 쇼츠 | 매일 1편 | 월~목 21:20 / 금~일 15:30 | `post.yml` → `src/run.py`, 따라올리기 `youtube-shorts.yml` |
 | 쓰레드 | **멈춤** (인스타 계정과 묶여 있음) | — | `post.yml`의 `SKIP_THREADS`, `content/microposts.yaml`의 `enabled: false` |
 | 텔레그램 | 발행 알림, 매일 22:50 점검표 | — | `src/notify.py`, `status.yml` |
@@ -74,7 +74,7 @@
 
 소유자가 "오늘꺼 진행"이라고 하면 묻지 말고 아래 순서로 끝까지 한다. 소유자 판단이 꼭 필요한 것만 마지막에 모아서 묻는다.
 
-1. 레포 `git pull`, `toon/posted.json`으로 다음 게시 화(NN)와 다음 슬롯(월·수·금 17:00)을 확인한다.
+1. 레포 `git pull`, `toon/posted.json`으로 다음 게시 화(NN)와 다음 슬롯(월~금 17:00)을 확인한다.
 2. PC 제작 폴더 `01\NN`(시즌2는 `02\NN`)에 완성본 `01.png`~`15.png`가 있는지 본다.
    - 없거나 모자라면: 그 폴더 지시서 docx와 `공용폴더_안내.md` 규칙대로 Codex에게 빠진 장만 그리게 한다(이전 화 그림을 참고 이미지로 붙여 얼굴·시계·복장 고정).
    - 그림의 글자가 지시서 문구와 한 글자라도 다르면 그 장만 다시 그리게 한다.
@@ -88,7 +88,7 @@
 1. `toon/ep08/` 폴더를 만들고 그림을 `01.jpg`~`15.jpg`로 넣는다 (png·webp도 됨).
 2. `caption.txt`(캡션, 해시태그 5개), 필요하면 `timing.yaml`(장별 초·효과음).
 3. 미리보기: Actions → 「0년 컷툰 릴스」 → `dry_run: true`로 실행 → Artifacts에서 mp4 확인.
-4. 다음 게시 슬롯(월·수·금 17:00)에 자동으로 나간다.
+4. 다음 게시 슬롯(월~금 17:00)에 자동으로 나간다.
 
 ## 8. 바로 할 일 후보
 

@@ -60,9 +60,10 @@ IMG_EXT = (".png", ".jpg", ".jpeg", ".webp")
 EP_RE = re.compile(r"^ep(\d{2,3})(x)?$")
 SFX_KINDS = ("click", "shutter", "crack", "hiss")
 
-# 월·수·금 17:00 KST (tools/publish_clock.py 의 TOON_SLOTS 와 같아야 한다)
+# 월~금 17:00 KST (tools/publish_clock.py 의 TOON_SLOTS 와 같아야 한다)
+# 2026-12-03: 사용자 결정으로 월·수·금 → 월~금(주 5일). 밀린 화를 연내(시즌 2 끝)에 내려고.
 # 2026-11-11: 사용자 요청으로 21:20 → 17:00 (퇴근 전, 회사에 있을 때 확인할 수 있게).
-SLOTS = {0: (17, 0), 2: (17, 0), 4: (17, 0)}
+SLOTS = {d: (17, 0) for d in range(5)}
 EARLY_SKIP_MIN = 60
 
 
@@ -175,7 +176,7 @@ def schedule_skip(now: datetime, event: str) -> str:
     if event != "schedule":
         return ""
     if now.weekday() not in SLOTS:
-        return "오늘은 컷툰 게시 요일(월·수·금)이 아닙니다"
+        return "오늘은 컷툰 게시 요일(월~금)이 아닙니다"
     h, m = SLOTS[now.weekday()]
     slot = now.replace(hour=h, minute=m, second=0, microsecond=0)
     if now < slot - timedelta(minutes=EARLY_SKIP_MIN):
