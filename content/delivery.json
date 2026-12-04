@@ -1316,7 +1316,9 @@
   },
   "h10-minwage-2027": {
     "youtube": {
-      "status": "in_flight"
+      "status": "done",
+      "id": "3tgkd3sN5wQ",
+      "at": "2026-12-04T15:32:04+09:00"
     }
   }
 }
