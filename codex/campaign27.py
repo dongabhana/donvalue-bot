@@ -448,9 +448,15 @@ REJECTED_COVER_SHA = {
     'cb5791897051e689a4747055161843f74059974e1b014ef7df562c046855efae',  # p20 기존 표지
 }
 
+# 2026-12-04 소유자 결정: 주제·표지를 새 방향(campaign_hook10)으로 바꾸면서 남은 24~27편은 보류.
+# 지우지 않는다. 이 집합에서 빼면 다시 순서대로 나간다.
+OWNER_HOLD = {24, 25, 26, 27}
+
 def cover_status(e):
     """(발행 가능 여부, 사유). 새 표지가 필요한 편은 편 전용 새 파일이 있어야 한다."""
     import hashlib
+    if e['order'] in OWNER_HOLD:
+        return False, '소유자 보류(2026-12-04, 새 방향 전환)'
     own = ROOT/f"assets/covers/{e['id']}.editorial-v3.jpg"
     if e['order'] not in NEW_COVER_NEEDED:
         return (ROOT/e['cover_file']).is_file(), 'ok'

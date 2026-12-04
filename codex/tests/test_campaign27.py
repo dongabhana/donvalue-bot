@@ -85,10 +85,11 @@ class Campaign27Tests(unittest.TestCase):
         for n in C.NEW_COVER_NEEDED:
             e = self.items[n - 1]
             own = ROOT / f"assets/covers/{e['id']}.editorial-v3.jpg"
-            ok = own.is_file() and hashlib.sha256(own.read_bytes()).hexdigest() not in C.REJECTED_COVER_SHA
+            ok = (own.is_file() and hashlib.sha256(own.read_bytes()).hexdigest() not in C.REJECTED_COVER_SHA
+                  and n not in C.OWNER_HOLD)
             self.assertEqual(e['cover_ready'], ok, e['id'])
             self.assertEqual(e['hold'], not ok, e['id'])
-        self.assertTrue(waiting <= C.NEW_COVER_NEEDED)
+        self.assertTrue(waiting <= C.NEW_COVER_NEEDED | C.OWNER_HOLD)
 
     def test_next_ready_follows_order_and_skips_waiting_covers(self):
         # 2026-10-15: 새 30편(campaign30)이 START 부터 27편보다 먼저 나간다. 이 테스트는 27편의

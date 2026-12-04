@@ -121,6 +121,9 @@ class PrewarmTests(unittest.TestCase):
         posted = {p['id'] for p in json.loads((ROOT / 'content/posted.json').read_text(encoding='utf-8'))}
         first, _ = campaign.next_ready(posted)
         ups = pw.upcoming(2)
+        if first is None:   # 낼 편이 없으면(전부 발행·보류) 미리 만들 것도 없다
+            self.assertEqual(ups, [])
+            return
         self.assertEqual(ups[0]['id'], first['id'])
         self.assertEqual(len({u['id'] for u in ups}), len(ups))
         self.assertFalse({u['id'] for u in ups} & posted)
