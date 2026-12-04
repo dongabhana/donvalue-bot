@@ -1,6 +1,6 @@
-"""궁금증 훅 10편(codex/campaign_hook10.py, 2026-12-04 소유자 결정) 회귀 테스트.
+"""궁금증 훅 12편(codex/campaign_hook10.py, 2026-12-04 소유자 결정) 회귀 테스트.
 
-  · 10편 모두 표지 → 본문 4 → 결론 → 플랫폼별 마지막 장, 나레이션 6줄
+  · 12편 모두 표지 → 본문 4 → 결론 → 플랫폼별 마지막 장, 나레이션 6줄
   · 새 디자인(B안): 표지 사진은 글자 없는 사진이고 제목은 렌더러가 얹는다. 모든 본문·결론 위에 제목 띠
   · 유튜브 마지막 장 = 표지 + '좋아요 + 구독'(2026-10-06 A안 유지)
   · 발행 순서: 12/4 부터 맨 앞, 번호 순서대로
@@ -29,10 +29,10 @@ class Hook10PackageTests(unittest.TestCase):
     def setUpClass(cls):
         cls.items = C.package()['items']
 
-    def test_ten_complete_episodes(self):
-        self.assertEqual(len(self.items), 10)
-        self.assertEqual([e['order'] for e in self.items], list(range(1, 11)))
-        self.assertEqual(len({e['id'] for e in self.items}), 10)
+    def test_twelve_complete_episodes(self):
+        self.assertEqual(len(self.items), 12)
+        self.assertEqual([e['order'] for e in self.items], list(range(1, 13)))
+        self.assertEqual(len({e['id'] for e in self.items}), 12)
         for e in self.items:
             with self.subTest(e=e['id']):
                 self.assertEqual(e['design'], 'hook-v1')
@@ -83,6 +83,16 @@ class Hook10PackageTests(unittest.TestCase):
         self.assertEqual(10_320 * 209, 2_156_880)
         self.assertEqual(2_236_300 - 2_156_880, 79_420)
         self.assertEqual(380 * 8, 3_040)
+        # 전기장판 2인용 180W × 8h × 30일, 누진 2구간 228.6원 + 부가세
+        kwh = 180 * 8 * 30 / 1000
+        self.assertEqual(kwh, 43.2)
+        self.assertEqual(round(kwh * 228.6 * 1.1), 10_863)
+        self.assertEqual(round(kwh * 134 * 1.1), 6_368)
+        self.assertLess(5_150 * 2, round(kwh * 228.6 * 1.1))       # 2도로는 2구간 본전 미달
+        self.assertGreater(5_150 * 3, round(kwh * 228.6 * 1.1))    # 3도면 남는다
+        self.assertGreater(5_150 * 2, round(kwh * 134 * 1.1))      # 1구간은 2도면 남는다
+        # 계량기 15mm 관리 소홀
+        self.assertEqual(27_000 + 14_000, 41_000)
 
     def test_screen_numbers_match_cards(self):
         figures = {e['id']: [c['figure'] for c in e['cards']] for e in self.items}
@@ -91,6 +101,8 @@ class Hook10PackageTests(unittest.TestCase):
         self.assertIn('13억7,300만원', figures['h03-lotto-net'])
         self.assertIn('2.7%', figures['h06-savings-5pct'])
         self.assertIn('+79,420원', figures['h10-minwage-2027'])
+        self.assertIn('약 1만1천원', figures['h11-boiler-blanket'])
+        self.assertIn('약 4만1천원', figures['h12-meter-freeze'])
 
 
 class Hook10RoutingTests(unittest.TestCase):

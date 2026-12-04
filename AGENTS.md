@@ -49,7 +49,7 @@ python -m unittest discover -s codex/tests -q
 | 27편 캠페인 | `codex/campaign27.py` 원고를 번호 순서로 **큐보다 먼저** 발행(`src/campaign.py`). 표지 대기 12편은 새 표지 파일이 들어와야 풀림 | `docs/campaign27.md` |
 | 첫 10편 (10/15 추가) | GPT 패키지 `codex/campaign_first10.py`(f01~f10)를 **새 30편보다 먼저**, 10/15부터 번호 순서로 발행. 원본은 `assets/cover-packs/2026-10-15_first10/`, 운영 표지 `assets/covers/f*.editorial-v3.jpg`. 나레이션 첫 줄은 한글 수사(`EDIT[..]['hook']`), 캡션·제목 훅은 숫자(`HOOK_TEXT`) — 둘의 숫자를 같이 고친다 | `src/campaign.py` 의 `CAMPAIGNS` |
 | 새 30편 (10/13 추가) | `codex/campaign30.py`(n01~n30)를 **27편보다 먼저**, `START`(2026-10-15)부터 번호 순서로 발행. 날짜 고정 아님(밀리면 다음 편이 잇는다) | `src/campaign.py` 의 `CAMPAIGNS`, `campaign30.START` |
-| 궁금증 훅 10편 (12/4 추가) | `codex/campaign_hook10.py`(h01~h10)를 **맨 앞**, `START`(2026-12-04)부터 번호 순서로. 조회수 분석상 반전·빈칸 훅이 잘 돼서 제목은 답을 숨긴다. 새 디자인 B안 `tools/hook_design.py`: 글자 없는 사진(`assets/covers/h*.editorial-v3.jpg`) 위에 제목을 코드로 얹고, 모든 본문 장면 위에 제목 띠(쇼츠 썸네일이 어느 장면이든 제목이 보이게). 27편 남은 24~27편은 `campaign27.OWNER_HOLD`로 보류 | `src/campaign.py` 의 `CAMPAIGNS`, 회귀 테스트 `codex/tests/test_hook10_1204.py` |
+| 궁금증 훅 12편 (12/4 추가) | `codex/campaign_hook10.py`(h01~h12, 편마다 `not_before` 날짜)를 **맨 앞**, `START`(2026-12-04)부터 번호 순서로. 조회수 분석상 반전·빈칸 훅이 잘 돼서 제목은 답을 숨긴다. 새 디자인 B안 `tools/hook_design.py`: 글자 없는 사진(`assets/covers/h*.editorial-v3.jpg`) 위에 제목을 코드로 얹고, 모든 본문 장면 위에 제목 띠(쇼츠 썸네일이 어느 장면이든 제목이 보이게). 27편 남은 24~27편은 `campaign27.OWNER_HOLD`로 보류 | `src/campaign.py` 의 `CAMPAIGNS`, 회귀 테스트 `codex/tests/test_hook10_1204.py` |
 | 쓰레드 | 본편 글 1개 + **스하리(soft) 글 하루 1번(21:40)**. 단문 콘텐츠 글·답글 체인 끔 | `microposts.yaml` 의 `tracks`, `THREADS_CHAIN=1` |
 
 - 새 편을 쓸 때: `yt_title`(유튜브 제목), `hashtags`(주제 태그 3개 이하, 게시물 수 수만~수십만), 가정값이면 `sources`·캡션·쓰레드 본문에 "가정"을 적는다.
