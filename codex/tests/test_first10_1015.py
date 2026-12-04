@@ -173,7 +173,8 @@ class First10PackageTests(unittest.TestCase):
 
 class First10RoutingTests(unittest.TestCase):
     def test_first10_goes_before_campaign30(self):
-        self.assertEqual(campaign.CAMPAIGNS[:2], ('campaign_first10', 'campaign30'))
+        # 2026-12-04: 궁금증 훅 10편이 맨 앞(START 2026-12-04 — 그 전 날짜에는 끼어들지 않는다)
+        self.assertEqual(campaign.CAMPAIGNS[:3], ('campaign_hook10', 'campaign_first10', 'campaign30'))
         first, _ = campaign.next_ready(set(), today=F.START)
         self.assertEqual(first['id'], F.EPISODES[0]['id'])
         nxt, _ = campaign.next_ready({first['id']}, today='2026-10-16')

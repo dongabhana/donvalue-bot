@@ -46,7 +46,8 @@ def builder():
 # 그다음 새 30편(campaign30), 27편 캠페인 순. (2026-10-13: 새 30편을 27편보다 먼저)
 # 새 30편은 START 날짜(KST)부터 나가고, 그 뒤로는 날짜 고정 없이 앞 편이 나가면 다음 편이 잇는다
 # (2026-09-22 '순번제' 방침). START 전에는 27편의 남은 편이 슬롯을 채운다.
-CAMPAIGNS = ("campaign_first10", "campaign30", "campaign27")
+# 2026-12-04 소유자 결정: 궁금증 훅 10편(campaign_hook10, 새 디자인 B안)을 맨 앞에. 27편 남은 24~27편은 보류.
+CAMPAIGNS = ("campaign_hook10", "campaign_first10", "campaign30", "campaign27")
 
 
 def _mod(name: str):

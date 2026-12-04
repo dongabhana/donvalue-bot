@@ -144,6 +144,14 @@ def cta(e,platform):
 
 
 def render_frames(e,root):
+    if e.get('design')=='hook-v1':
+        # 2026-12-04 새 디자인(B안): 사진 꽉 채운 표지 + 모든 장면 위 제목 띠(tools/hook_design.py)
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('hook_design',Path(__file__).with_name('hook_design.py'))
+        HD=importlib.util.module_from_spec(spec); spec.loader.exec_module(HD)
+        frames=HD.render_frames(e,root)
+        BOUNDS.extend(HD.BOUNDS); HD.BOUNDS.clear()
+        return frames
     frames=[('01-cover',cover(e,root),e['narration'][0])]
     frames += [(f'{i+2:02d}-body',render_body(e,i),e['narration'][i+1]) for i in range(4)]
     frames += [('06-conclusion',conclusion(e),e['narration'][-1])]
