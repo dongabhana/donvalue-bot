@@ -97,6 +97,8 @@ def next_ready(posted_ids: set[str], today: str | None = None) -> tuple[dict | N
             continue
         if start_date(item) and today < start_date(item):
             continue                      # 아직 시작 전인 캠페인 → 다음 캠페인으로
+        if item.get("not_before") and today < item["not_before"]:
+            continue                      # 시기에 맞춘 편(2026-12-04~): 그 날이 오기 전엔 다음 편으로
         ok, why = cover_ok(item)
         if not ok:
             waiting.append(item["id"])

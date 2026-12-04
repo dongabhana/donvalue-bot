@@ -266,6 +266,23 @@ add('minwage-2027', '2027 달라지는 것', '2027 최저임금',
     ['https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19659'], highlight=1)
 
 
+# 2026-12-04 소유자 요청: 시기에 맞춰 낸다. 날짜 = 이 날(KST)부터 낼 수 있음(그 전엔 건너뛰고 다음 편).
+# 하루 한 편 순번제라 앞 편이 밀리면 뒤로 밀린다. 2027년 바뀌는 것이 먼저, 스벅 프리퀀시(12/31 마감)는
+# 그 전, 고향사랑(12/31 마감)은 스벅 뒤, 연말정산은 연말, 로또는 추첨일(토) 낮.
+SCHEDULE = {
+    'h10-minwage-2027':   '2026-12-04',
+    'h08-jobless-2027':   '2026-12-05',
+    'h07-delivery-price': '2026-12-06',
+    'h06-savings-5pct':   '2026-12-07',
+    'h05-revolving':      '2026-12-08',
+    'h09-marriage-2027':  '2026-12-09',
+    'h02-planner-17cups': '2026-12-10',
+    'h01-hometown-20':    '2026-12-11',
+    'h03-lotto-net':      '2026-12-12',
+    'h04-tax-refund':     '2026-12-29',
+}
+
+
 def cover_status(e):
     """(발행 가능 여부, 사유). 표지 사진(글자 없음)이 있어야 한다 — 제목은 렌더러가 얹는다."""
     own = ROOT / f"assets/covers/{e['id']}.editorial-v3.jpg"
@@ -281,6 +298,10 @@ def one_line(t):
 def package():
     from codex.campaign27 import IG_CTA, YT_CTA
     from src.tags import CORE
+    EPISODES.sort(key=lambda e: (SCHEDULE[e['id']], e['id']))
+    for n, e in enumerate(EPISODES, 1):
+        e['order'] = n
+        e['not_before'] = SCHEDULE[e['id']]
     for e in EPISODES:
         e['cover_file'] = f"assets/covers/{e['id']}.editorial-v3.jpg"
         e['cover_complete'] = False
