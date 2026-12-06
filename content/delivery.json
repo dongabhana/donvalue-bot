@@ -1334,5 +1334,10 @@
       "id": "nVI8Ky1a8K8",
       "at": "2026-12-05T15:31:52+09:00"
     }
+  },
+  "h07-delivery-price": {
+    "youtube": {
+      "status": "in_flight"
+    }
   }
 }
