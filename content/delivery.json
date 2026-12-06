@@ -1337,7 +1337,9 @@
   },
   "h07-delivery-price": {
     "youtube": {
-      "status": "in_flight"
+      "status": "done",
+      "id": "sgrOkxkhNKE",
+      "at": "2026-12-06T15:32:00+09:00"
     }
   }
 }
