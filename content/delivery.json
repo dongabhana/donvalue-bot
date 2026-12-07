@@ -1351,7 +1351,9 @@
   },
   "h06-savings-5pct": {
     "youtube": {
-      "status": "in_flight"
+      "status": "done",
+      "id": "sN308BGBtQ0",
+      "at": "2026-12-07T21:22:06+09:00"
     }
   }
 }
