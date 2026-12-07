@@ -881,5 +881,15 @@
       "youtube": "sgrOkxkhNKE"
     },
     "errors": []
+  },
+  {
+    "id": "h06-savings-5pct",
+    "product": "적금 5%의 실제 이자",
+    "campaign": "campaign_hook10",
+    "posted_at": "2026-12-07T21:22:08+09:00",
+    "results": {
+      "youtube": "sN308BGBtQ0"
+    },
+    "errors": []
   }
 ]
