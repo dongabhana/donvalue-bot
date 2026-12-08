@@ -1360,5 +1360,10 @@
     "instagram_reel": {
       "status": "in_flight"
     }
+  },
+  "h05-revolving": {
+    "youtube": {
+      "status": "in_flight"
+    }
   }
 }
