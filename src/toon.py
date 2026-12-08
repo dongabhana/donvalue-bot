@@ -408,6 +408,8 @@ def run(only: str = "", dry_run: bool = False, now: datetime | None = None) -> i
     except Exception as e:                                        # noqa: BLE001
         errors.append(f"instagram_reel: {e}")
         print(f"[toon] 실패: {e}")
+        if isinstance(e, publish.PublishError):    # 로그인 없이도 실행 화면에서 사유가 보이게
+            print("::error title=컷툰 게시 실패::" + " ".join(str(e).split()))
         notify.done(key_id, f"0년 {ep.name}", results, errors)
         return 1
 

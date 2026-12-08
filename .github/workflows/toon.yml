@@ -10,6 +10,10 @@ on:
     - cron: "0 8 * * 1-5"    # 월~금 17:00 KST
     - cron: "0 9 * * 1-5"    # 보조 18:00
     - cron: "0 10 * * 1-5"   # 보조 19:00
+  # 손으로 다시 올릴 때: toon/post_now.txt 를 고쳐 main 에 푸시하면 다음 화를 바로 게시한다.
+  push:
+    branches: [main]
+    paths: ["toon/post_now.txt"]
   workflow_dispatch:
     inputs:
       episode:
