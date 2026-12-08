@@ -1363,7 +1363,9 @@
   },
   "h05-revolving": {
     "youtube": {
-      "status": "in_flight"
+      "status": "done",
+      "id": "kGM18B9vhfs",
+      "at": "2026-12-08T21:22:27+09:00"
     }
   }
 }
