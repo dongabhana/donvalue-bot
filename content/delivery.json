@@ -1393,7 +1393,9 @@
   },
   "h02-planner-17cups": {
     "youtube": {
-      "status": "in_flight"
+      "status": "done",
+      "id": "jPNsuTmyPGQ",
+      "at": "2026-12-10T21:32:45+09:00"
     }
   }
 }
