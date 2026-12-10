@@ -30,9 +30,9 @@ class Hook10PackageTests(unittest.TestCase):
         cls.items = C.package()['items']
 
     def test_twelve_complete_episodes(self):
-        self.assertEqual(len(self.items), 12)
-        self.assertEqual([e['order'] for e in self.items], list(range(1, 13)))
-        self.assertEqual(len({e['id'] for e in self.items}), 12)
+        self.assertEqual(len(self.items), 42)   # 12/4 12편 + 12/10 30편(h13~h42)
+        self.assertEqual([e['order'] for e in self.items], list(range(1, 43)))
+        self.assertEqual(len({e['id'] for e in self.items}), 42)
         for e in self.items:
             with self.subTest(e=e['id']):
                 self.assertEqual(e['design'], 'hook-v1')
@@ -54,10 +54,16 @@ class Hook10PackageTests(unittest.TestCase):
 
     def test_unconfirmed_policies_say_government_plan(self):
         for e in self.items:
-            if e['id'] in ('h08-jobless-2027', 'h09-marriage-2027'):
+            if e['id'] == 'h08-jobless-2027':
                 with self.subTest(e=e['id']):
                     self.assertIn('정부', e['note'] + e['assumptions'])
                     self.assertTrue(any('정부안' in s or '확정 전' in s for s in e['screen'] + [e['note']]))
+            # 2026-12-09 혼인지원금 예산이 국회를 통과해 '정부안' 대신 '국회 통과 · 시행 공고 확인'으로 바뀌었다.
+            if e['id'] == 'h09-marriage-2027':
+                with self.subTest(e=e['id']):
+                    self.assertIn('정부', e['note'] + e['assumptions'] + ' '.join(e['narration']))
+                    self.assertTrue(any('국회' in s and ('통과' in s or '의결' in s) for s in e['screen'] + [e['note']]))
+                    self.assertIn('시행 공고', e['note'])
 
     def test_calculations(self):
         # 고향사랑 20만원: 10만 전액 + 10만×44% + 답례품 30%
@@ -93,6 +99,69 @@ class Hook10PackageTests(unittest.TestCase):
         self.assertGreater(5_150 * 2, round(kwh * 134 * 1.1))      # 1구간은 2도면 남는다
         # 계량기 15mm 관리 소홀
         self.assertEqual(27_000 + 14_000, 41_000)
+
+    def test_calculations_1210(self):
+        # 스키 시즌권 56만 ÷ 주말 9만9천
+        self.assertAlmostEqual(560_000 / 99_000, 5.66, places=2)
+        # 연금저축·IRP 900만 × 16.5% / 13.2%
+        self.assertEqual(round(9_000_000 * 0.165), 1_485_000)
+        self.assertEqual(round(9_000_000 * 0.132), 1_188_000)
+        # 전기히터: 250kWh vs 490kWh (기타계절 누진, 기후환경 9 + 연료비 5, 부가세)
+        def bill(k):
+            base = 910 if k <= 200 else 1_600 if k <= 400 else 7_300
+            e = min(k, 200) * 120 + max(0, min(k, 400) - 200) * 214.6 + max(0, k - 400) * 307.3
+            return round((base + e + k * 14) * 1.1)
+        self.assertEqual(bill(250), 43_813)
+        self.assertEqual(bill(490), 119_611)
+        # 콘서트 143,000 ÷ 120분, 140분
+        self.assertEqual(round(143_000 / 120), 1_192)
+        self.assertEqual(round(143_000 / 140), 1_021)
+        # 카드 문턱: 4천만 × 25%, 500만 × 15%
+        self.assertEqual(40_000_000 // 4, 10_000_000)
+        self.assertEqual(5_000_000 * 15 // 100, 750_000)
+        # 넷플릭스 3,500 × 12
+        self.assertEqual((17_000 - 13_500) * 12, 42_000)
+        # 연차 300만 ÷ 209 × 8 × 5일
+        self.assertEqual(round(3_000_000 / 209 * 8 * 5), 574_163)
+        # 폰 할부 150만 24개월 연 5.9% 원리금 균등
+        r = 0.059 / 12
+        m = 1_500_000 * r / (1 - (1 + r) ** -24)
+        self.assertEqual(round(m), 66_413)
+        self.assertEqual(round(m * 24 - 1_500_000), 93_920)
+        # 케이크 60만 ÷ 1만8천, 뷔페 23만5천 × 4
+        self.assertEqual(600_000 // 18_000, 33)
+        self.assertEqual(235_000 * 4, 940_000)
+        # 연금복권 700만 × 78%, × 240
+        self.assertEqual(7_000_000 * 78 // 100, 5_460_000)
+        self.assertEqual(5_460_000 * 240, 1_310_400_000)
+        self.assertEqual(round(5_460_000 / 1.02 ** 20 / 10_000), 367)
+        # 송년회 N빵
+        self.assertEqual(200_000 // 4 - 120_000 // 4, 20_000)
+        self.assertEqual(round(120_000 / 4 + 80_000 / 3), 56_667)
+        # 택시 10km 거리요금
+        fare = 4_800 + (10_000 - 1_600) // 131 * 100
+        self.assertEqual(fare, 11_200)
+        self.assertEqual(round(fare * 1.4) - round(fare * 1.2), 2_240)
+        # 국민연금 300만 × 5% vs 4.75%
+        self.assertEqual(round(3_000_000 * 0.05) - round(3_000_000 * 0.0475), 7_500)
+        # 52주 적금
+        self.assertEqual(sum(range(1, 53)) * 1_000, 1_378_000)
+        # 커피 2,700 × 250
+        self.assertEqual(2_700 * 250, 675_000)
+        # 환전 100만원
+        self.assertEqual(round((1_000_000 / 1383.10 - 1_000_000 / 1407.30) * 1383.10), 17_196)
+        # 코스트코 4만3천 ÷ 2%
+        self.assertEqual(round(43_000 / 0.02), 2_150_000)
+        # 셋톱박스 12.3W 1년, 밥솥 40W 한 달
+        self.assertEqual(round(12.3 * 24 * 365 / 1000 * 228.6 * 1.1), 27_094)
+        self.assertEqual(round(40 * 24 * 30 / 1000 * 228.6 * 1.1), 7_242)
+        # 셀프 주유 서울 127.49원 × 200L × 12
+        self.assertEqual(round((1993.77 - 1866.28) * 200 * 12), 305_976)
+        # 자동차세 2000cc 1월 연납
+        self.assertEqual(round(520_000 * 0.05 * 334 / 365), 23_792)
+        # AI 구독, 삼겹살
+        self.assertEqual(35_932 * 12, 431_184)
+        self.assertEqual(17_745 - 10_191, 7_554)
 
     def test_screen_numbers_match_cards(self):
         figures = {e['id']: [c['figure'] for c in e['cards']] for e in self.items}
