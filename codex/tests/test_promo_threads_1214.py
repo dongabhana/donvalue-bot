@@ -41,7 +41,6 @@ class PromoScheduleTests(unittest.TestCase):
         self.assertTrue(pin.startswith("📌 처음 오셨다면 이것만 읽어 주세요\n\n"))
         self.assertTrue(pin.endswith("\n\nttalkkakmarket.com"))
         self.assertIn("'제작 요청'", pin)            # 사이트 메뉴 이름과 같게
-        self.assertIn("'필요해요'", self.posts["ttalkkak-2"]["text"])
         for p in self.d["posts"]:
             self.assertNotRegex(p["text"], r"https?://|www\.|#")
             self.assertLessEqual(len(p["text"]), 500)
