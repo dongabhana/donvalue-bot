@@ -1442,7 +1442,9 @@
   },
   "h12-meter-freeze": {
     "youtube": {
-      "status": "in_flight"
+      "status": "done",
+      "id": "zPeWpFwuGuE",
+      "at": "2026-12-14T21:22:29+09:00"
     }
   }
 }
