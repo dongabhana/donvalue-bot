@@ -37,7 +37,8 @@ SOFT_SLOTS = {d: (21, 40) for d in range(7)}
 # 시계는 대신 컷툰(toon.yml)을 월~금 17:00 에 챙긴다(2026-11-11 21:20 → 17:00). src/toon.py 의 SLOTS 와 같아야 한다(테스트가 검사).
 TOON_SLOTS = {d: (17, 0) for d in range(5)}   # 2026-12-03 월·수·금 → 월~금
 # 2026-12-14: 쓰레드 홍보 글(promo-threads.yml, content/promo_threads.json)은 글마다 날짜가 있다.
-# 매일 20:00 에 보되, 그날 올릴 글이 없으면 '오늘 나감'으로 쳐서 쏘지 않는다(posted_today 참고).
+# 그날 글의 시각(promo_threads.json 의 time)에 쏘고, 그날 올릴 글이 없으면 '오늘 나감'으로 쳐서 쏘지 않는다(posted_today 참고).
+# PROMO_SLOTS 는 시각을 못 읽을 때의 기본값이다.
 PROMO_SLOTS = {d: (20, 0) for d in range(7)}
 PROMO_LEDGER = "content/promo_posted.json"
 CATCHUP_MIN = 180          # 슬롯 뒤 이 시간 안에 안 나갔으면 따라잡는다
@@ -150,6 +151,22 @@ def promo_pending(now: datetime, sched: dict, posted: list) -> bool:
     return any(p.get("date") == today and p.get("id") not in done for p in sched.get("posts", []))
 
 
+def promo_slots_from(now: datetime, sched: dict, posted: list) -> dict:
+    """오늘 아직 안 나간 홍보 글 중 가장 이른 시각을 슬롯으로. 없으면 기본 20:00."""
+    done = {r.get("id") for r in posted}
+    today = now.date().isoformat()
+    times = sorted(p["time"] for p in sched.get("posts", [])
+                   if p.get("date") == today and p.get("id") not in done and p.get("time"))
+    if not times:
+        return PROMO_SLOTS
+    h, m = (int(x) for x in times[0].split(":"))
+    return {d: (h, m) for d in range(7)}
+
+
+def promo_slots(now: datetime) -> dict:
+    return promo_slots_from(now, _show_json("content/promo_threads.json", {"posts": []}), _show_json(PROMO_LEDGER, []))
+
+
 def post_running(workflow: str = "post.yml") -> bool:
     out = sh("gh", "run", "list", "-R", REPO, "--workflow", workflow, "-L", "5",
              "--json", "status", "--jq", "[.[]|select(.status!=\"completed\")]|length")
@@ -170,6 +187,11 @@ def main() -> int:
         now = datetime.now(KST)
         waits = []
         for name, wf, slots, ledger in JOBS:
+            if ledger == PROMO_LEDGER:
+                try:
+                    slots = promo_slots(now)
+                except Exception as e:                  # noqa: BLE001 — 못 읽으면 기본 20:00
+                    print(f"[clock] 홍보 시각 읽기 실패: {e}", flush=True)
             done_today = posted_today(now, ledger)
             slot_iso, at, tries = fired.get(wf, (None, None, 0))
             act, wait = decide(now, done_today, post_running(wf), slot_iso, slots, at, tries)

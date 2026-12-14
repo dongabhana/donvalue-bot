@@ -102,6 +102,7 @@ class LoopTests(unittest.TestCase):
              mock.patch.object(C, "datetime", FakeDT), \
              mock.patch.object(C, "posted_today", lambda n, led="content/posted.json": posted[led]), \
              mock.patch.object(C, "post_running", lambda wf="post.yml": False), \
+             mock.patch.object(C, "promo_slots", lambda n: C.PROMO_SLOTS), \
              mock.patch.object(C, "dispatch", dispatch):
             self.assertEqual(C.main(), 0)
         return fired
@@ -154,6 +155,17 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(fired, [("promo-threads.yml", at(2026, 12, 14, 20, 0))])
         none = [f for f in self.run_loop(at(2026, 12, 15, 18, 0)) if f[0] == "promo-threads.yml"]
         self.assertEqual(none, [])
+
+    def test_promo_slot_follows_post_time(self):
+        """2026-12-14 소유자 요청: 1번 글 19:30. 시계는 그날 글의 시각에 쏜다."""
+        sched = {"posts": [{"id": "a", "date": "2026-12-14", "time": "19:30"},
+                           {"id": "b", "date": "2026-12-17", "time": "20:00"}]}
+        self.assertEqual(C.promo_slots_from(at(2026, 12, 14, 9, 0), sched, [])[0], (19, 30))
+        self.assertEqual(C.promo_slots_from(at(2026, 12, 17, 9, 0), sched, [])[3], (20, 0))
+        self.assertEqual(C.promo_slots_from(at(2026, 12, 15, 9, 0), sched, []), C.PROMO_SLOTS)
+        act, _ = C.decide(at(2026, 12, 14, 19, 30), False, False, None,
+                          C.promo_slots_from(at(2026, 12, 14, 19, 30), sched, []))
+        self.assertEqual(act, "post")
 
     def test_promo_pending_rule(self):
         sched = {"enabled": True, "posts": [{"id": "a", "date": "2026-12-14"}, {"id": "b", "date": "2026-12-17"}]}

@@ -1,11 +1,12 @@
 name: 쓰레드 홍보 글
 
-# 2026-12-14 소유자 요청: 딸깍마켓 홍보 글 3개를 정해진 날 20:00 KST 에 쓰레드에 올린다.
+# 2026-12-14 소유자 요청: 딸깍마켓 홍보 글 3개를 정해진 날 정해진 시각(KST, 기본 20:00)에 쓰레드에 올린다.
 # 글·날짜는 content/promo_threads.json, 게시 기록은 content/promo_posted.json + content/delivery.json(promo-<id>/threads).
-# 발행 시계(tools/publish_clock.py)가 20:00 에 dispatch 하고, 아래 예약 실행은 보조다.
+# 발행 시계(tools/publish_clock.py)가 그날 글의 시각에 dispatch 하고, 아래 예약 실행은 보조다.
 # 그날 올릴 글이 없거나 이미 올렸으면 아무것도 하지 않는다.
 on:
   schedule:
+    - cron: "35 10 * * *"    # 19:35 KST 보조 (12/14 1번 글 19:30)
     - cron: "5 11 * * *"     # 20:05 KST 보조
     - cron: "5 12 * * *"     # 21:05 KST 보조
   workflow_dispatch:

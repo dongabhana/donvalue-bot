@@ -21,7 +21,7 @@ class PromoScheduleTests(unittest.TestCase):
 
     def test_three_posts_on_owner_dates(self):
         self.assertEqual([(p["id"], p["date"], p["time"], p["topic_tag"], len(p["images"])) for p in self.d["posts"]],
-                         [("ttalkkak-1", "2026-12-14", "20:00", "바이브코딩", 5),
+                         [("ttalkkak-1", "2026-12-14", "19:30", "바이브코딩", 5),
                           ("ttalkkak-2", "2026-12-17", "20:00", "1인개발", 0),
                           ("ttalkkak-3", "2026-12-20", "20:00", "사이드프로젝트", 0)])
 
@@ -41,8 +41,8 @@ class PromoScheduleTests(unittest.TestCase):
             self.assertLessEqual(len(p["text"]), 500)
 
     def test_due_only_on_date_after_time_once(self):
-        self.assertEqual(P.due_posts(at(2026, 12, 14, 19, 59), self.d, []), [])
-        self.assertEqual([p["id"] for p in P.due_posts(at(2026, 12, 14, 20, 0), self.d, [])], ["ttalkkak-1"])
+        self.assertEqual(P.due_posts(at(2026, 12, 14, 19, 29), self.d, []), [])
+        self.assertEqual([p["id"] for p in P.due_posts(at(2026, 12, 14, 19, 30), self.d, [])], ["ttalkkak-1"])
         self.assertEqual(P.due_posts(at(2026, 12, 14, 21, 0), self.d, [{"id": "ttalkkak-1"}]), [])
         self.assertEqual(P.due_posts(at(2026, 12, 15, 20, 0), self.d, []), [])
         self.assertEqual([p["id"] for p in P.due_posts(at(2026, 12, 20, 22, 0), self.d, [])], ["ttalkkak-3"])
