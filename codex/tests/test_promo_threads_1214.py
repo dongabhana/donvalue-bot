@@ -14,6 +14,12 @@ def at(*a):
     return datetime(*a, tzinfo=KST)
 
 
+class PromoHoldTests(unittest.TestCase):
+    def test_disabled_posts_nothing(self):
+        d = {**P.load_schedule(), "enabled": False}
+        self.assertEqual(P.due_posts(at(2026, 12, 20, 22, 0), d, []), [])
+
+
 class PromoScheduleTests(unittest.TestCase):
     def setUp(self):
         self.d = P.load_schedule()
@@ -41,6 +47,7 @@ class PromoScheduleTests(unittest.TestCase):
             self.assertLessEqual(len(p["text"]), 500)
 
     def test_due_only_on_date_after_time_once(self):
+        self.d = {**self.d, "enabled": True}   # 스위치와 무관하게 날짜 규칙만 본다
         self.assertEqual(P.due_posts(at(2026, 12, 14, 19, 29), self.d, []), [])
         self.assertEqual([p["id"] for p in P.due_posts(at(2026, 12, 14, 19, 30), self.d, [])], ["ttalkkak-1"])
         self.assertEqual(P.due_posts(at(2026, 12, 14, 21, 0), self.d, [{"id": "ttalkkak-1"}]), [])
