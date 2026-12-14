@@ -59,7 +59,7 @@ class PromoScheduleTests(unittest.TestCase):
 
     def test_verify_flags_mismatch(self):
         p = self.posts["ttalkkak-2"]
-        ok = {"text": p["text"], "topic_tag": "1인개발", "media_type": "TEXT_POST", "permalink": None}
+        ok = {"text": p["text"], "topic_tag": p["topic_tag"], "media_type": "TEXT_POST", "permalink": None}
         self.assertEqual(P.verify(p, ok), ["글 주소 없음"])
         bad = {**ok, "text": p["text"] + "?", "topic_tag": "x"}
         probs = P.verify(p, bad)
