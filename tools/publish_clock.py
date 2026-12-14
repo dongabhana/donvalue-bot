@@ -36,6 +36,10 @@ SOFT_SLOTS = {d: (21, 40) for d in range(7)}
 # 2026-11-09: 인스타가 「0년」 컷툰 계정으로 바뀌어 스하리(쓰레드)는 멈추고(microposts.yaml enabled: false),
 # 시계는 대신 컷툰(toon.yml)을 월~금 17:00 에 챙긴다(2026-11-11 21:20 → 17:00). src/toon.py 의 SLOTS 와 같아야 한다(테스트가 검사).
 TOON_SLOTS = {d: (17, 0) for d in range(5)}   # 2026-12-03 월·수·금 → 월~금
+# 2026-12-14: 쓰레드 홍보 글(promo-threads.yml, content/promo_threads.json)은 글마다 날짜가 있다.
+# 매일 20:00 에 보되, 그날 올릴 글이 없으면 '오늘 나감'으로 쳐서 쏘지 않는다(posted_today 참고).
+PROMO_SLOTS = {d: (20, 0) for d in range(7)}
+PROMO_LEDGER = "content/promo_posted.json"
 CATCHUP_MIN = 180          # 슬롯 뒤 이 시간 안에 안 나갔으면 따라잡는다
 BUDGET_MIN = 320           # 한 실행이 깨어 있는 최대 시간(잡 제한 360분 안쪽)
 POLL_MIN = 5               # post.yml 이 돌고 있을 때 다시 볼 간격
@@ -107,6 +111,7 @@ def prewarm_due(now: datetime, posted_today: bool, done: set, slots: dict = SLOT
 JOBS = (
     ("본편", "post.yml", SLOTS, "content/posted.json"),
     ("컷툰", "toon.yml", TOON_SLOTS, "toon/posted.json"),
+    ("홍보", "promo-threads.yml", PROMO_SLOTS, PROMO_LEDGER),
     # 2026-11-09 스하리(threads-micro.yml)는 멈춤 — 다시 켜면 아래 줄을 되살린다.
     # ("스하리", "threads-micro.yml", SOFT_SLOTS, "content/microposts_posted.json"),
 )
@@ -121,9 +126,28 @@ def sh(*args: str) -> str:
 
 def posted_today(now: datetime, ledger: str = "content/posted.json") -> bool:
     sh("git", "fetch", "-q", "origin", "main")
+    if ledger == PROMO_LEDGER:
+        return not promo_pending(now, _show_json("content/promo_threads.json", {"posts": []}),
+                                 _show_json(PROMO_LEDGER, []))
     rows = json.loads(sh("git", "show", f"origin/main:{ledger}"))
     today = now.date().isoformat()
     return any(str(r.get("posted_at", "")).startswith(today) for r in rows)
+
+
+def _show_json(path: str, default):
+    try:
+        return json.loads(sh("git", "show", f"origin/main:{path}"))
+    except RuntimeError:
+        return default
+
+
+def promo_pending(now: datetime, sched: dict, posted: list) -> bool:
+    """오늘 날짜로 잡힌 홍보 글 중 아직 안 나간 것이 있나. src/promo_threads.pending_today 와 같은 규칙."""
+    if not sched.get("enabled"):
+        return False
+    done = {r.get("id") for r in posted}
+    today = now.date().isoformat()
+    return any(p.get("date") == today and p.get("id") not in done for p in sched.get("posts", []))
 
 
 def post_running(workflow: str = "post.yml") -> bool:

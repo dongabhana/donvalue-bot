@@ -28,7 +28,7 @@ class DecideTests(unittest.TestCase):
         self.assertEqual(set(C.SOFT_SLOTS.values()), {(21, 40)})
         from src import toon
         self.assertEqual(C.TOON_SLOTS, toon.SLOTS)
-        self.assertEqual([wf for _, wf, _, _ in C.JOBS], ["post.yml", "toon.yml"])
+        self.assertEqual([wf for _, wf, _, _ in C.JOBS], ["post.yml", "toon.yml", "promo-threads.yml"])
 
     def test_toon_sleeps_through_non_posting_days(self):
         # 목 22:00 → 다음 컷툰 슬롯은 금 17:00, 토 아침 → 월 17:00 (2026-11-11 21:20 → 17:00, 2026-12-03 월~금)
@@ -75,10 +75,11 @@ class LoopTests(unittest.TestCase):
 
     2026-11-09: 스하리(threads-micro.yml)는 시계에서 뺐다(인스타·쓰레드가 0년 컷툰 계정으로 바뀜)."""
 
-    def run_loop(self, start, posted_after_dispatch=True):
+    def run_loop(self, start, posted_after_dispatch=True, promo_due=False):
         clock = {"t": 0.0}
         now = {"dt": start}
-        posted = {"content/posted.json": False, "toon/posted.json": False}
+        # 홍보 글은 그날 올릴 글이 없으면 '오늘 나감'(True)으로 본다
+        posted = {"content/posted.json": False, "toon/posted.json": False, C.PROMO_LEDGER: not promo_due}
         ledger_of = {wf: led for _, wf, _, led in C.JOBS}
         fired = []
 
@@ -146,6 +147,20 @@ class LoopTests(unittest.TestCase):
         self.assertTrue(all(t < at(2026, 10, 15, 21, 20) + timedelta(minutes=C.CATCHUP_MIN) for t in posts))
         names = [w for w, _ in fired]
         self.assertNotIn("threads-micro.yml", names)
+
+    def test_promo_fires_at_20_only_when_due(self):
+        """2026-12-14: 쓰레드 홍보 글은 그날 글이 있을 때만 20:00 에 쏜다."""
+        fired = [f for f in self.run_loop(at(2026, 12, 14, 18, 0), promo_due=True) if f[0] == "promo-threads.yml"]
+        self.assertEqual(fired, [("promo-threads.yml", at(2026, 12, 14, 20, 0))])
+        none = [f for f in self.run_loop(at(2026, 12, 15, 18, 0)) if f[0] == "promo-threads.yml"]
+        self.assertEqual(none, [])
+
+    def test_promo_pending_rule(self):
+        sched = {"enabled": True, "posts": [{"id": "a", "date": "2026-12-14"}, {"id": "b", "date": "2026-12-17"}]}
+        self.assertTrue(C.promo_pending(at(2026, 12, 14, 9, 0), sched, []))
+        self.assertFalse(C.promo_pending(at(2026, 12, 14, 9, 0), sched, [{"id": "a"}]))
+        self.assertFalse(C.promo_pending(at(2026, 12, 15, 9, 0), sched, []))
+        self.assertFalse(C.promo_pending(at(2026, 12, 14, 9, 0), {**sched, "enabled": False}, []))
 
     def test_no_prewarm_when_already_posted(self):
         self.assertEqual(C.prewarm_due(at(2026, 10, 15, 18, 25), True, set()), [])

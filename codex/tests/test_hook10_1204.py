@@ -171,7 +171,7 @@ class Hook10PackageTests(unittest.TestCase):
         self.assertIn('2.7%', figures['h06-savings-5pct'])
         self.assertIn('+79,420원', figures['h10-minwage-2027'])
         self.assertIn('약 1만1천원', figures['h11-boiler-blanket'])
-        self.assertIn('약 4만1천원', figures['h12-meter-freeze'])
+        self.assertIn('2,754건', figures['h12-meter-freeze'])   # 2026-12-13 서울 동파 사실 정정(61a88fd)
 
 
 class Hook10RoutingTests(unittest.TestCase):
