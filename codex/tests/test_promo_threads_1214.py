@@ -30,7 +30,7 @@ class PromoScheduleTests(unittest.TestCase):
                          [("ttalkkak-pin", "2026-12-14", "19:30", "바이브코딩", 5),
                           ("ttalkkak-1", "2026-12-15", "19:30", "1인개발", 0),
                           ("ttalkkak-2", "2026-12-16", "19:30", "사이드프로젝트", 0),
-                          ("ttalkkak-3", "2026-12-17", "19:30", "인디게임", 0)])
+                          ("ttalkkak-3", "2026-12-17", "19:30", "바이브코딩", 0)])
 
     def test_images_in_order(self):
         self.assertEqual(self.posts["ttalkkak-pin"]["images"],
@@ -44,7 +44,7 @@ class PromoScheduleTests(unittest.TestCase):
         for p in self.d["posts"]:
             self.assertNotRegex(p["text"], r"https?://|www\.|#")
             self.assertLessEqual(len(p["text"]), 500)
-            if p["id"] != "ttalkkak-pin":           # 매일 글은 고정글로 모은다
+            if p["id"] in ("ttalkkak-1", "ttalkkak-2"):   # 1·2편은 고정글로 모은다(3편은 12/15 소유자 승인 글 그대로)
                 self.assertNotIn(".com", p["text"])
                 self.assertIn("고정글", p["text"])
 
