@@ -1463,7 +1463,9 @@
   },
   "h13-ski-pass": {
     "youtube": {
-      "status": "in_flight"
+      "status": "done",
+      "id": "hY8k5mxZbBo",
+      "at": "2026-12-15T20:33:21+09:00"
     }
   }
 }
