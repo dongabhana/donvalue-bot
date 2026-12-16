@@ -1477,7 +1477,9 @@
   },
   "promo-ttalkkak-2": {
     "threads": {
-      "status": "in_flight"
+      "status": "done",
+      "id": "18114231425244440",
+      "at": "2026-12-16T19:32:13+09:00"
     }
   }
 }
