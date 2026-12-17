@@ -981,5 +981,15 @@
       "youtube": "pPv7507nT8Y"
     },
     "errors": []
+  },
+  {
+    "id": "h15-heater-bill",
+    "product": "전기히터 전기요금",
+    "campaign": "campaign_hook10",
+    "posted_at": "2026-12-17T21:22:31+09:00",
+    "results": {
+      "youtube": "y3WkX2FEobg"
+    },
+    "errors": []
   }
 ]
