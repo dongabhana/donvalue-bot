@@ -991,5 +991,15 @@
       "youtube": "y3WkX2FEobg"
     },
     "errors": []
+  },
+  {
+    "id": "h16-concert-vip",
+    "product": "콘서트 VIP석 1분 값",
+    "campaign": "campaign_hook10",
+    "posted_at": "2026-12-18T15:32:16+09:00",
+    "results": {
+      "youtube": "ej9R1UiyWp4"
+    },
+    "errors": []
   }
 ]
