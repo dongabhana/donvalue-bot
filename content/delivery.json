@@ -1524,7 +1524,9 @@
   },
   "h17-card-25pct": {
     "youtube": {
-      "status": "in_flight"
+      "status": "done",
+      "id": "-1R0HBiBeaw",
+      "at": "2026-12-19T15:32:49+09:00"
     }
   }
 }
