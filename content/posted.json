@@ -1011,5 +1011,15 @@
       "youtube": "-1R0HBiBeaw"
     },
     "errors": []
+  },
+  {
+    "id": "h18-netflix-premium",
+    "product": "넷플릭스 프리미엄",
+    "campaign": "campaign_hook10",
+    "posted_at": "2026-12-20T15:32:43+09:00",
+    "results": {
+      "youtube": "NlpsWI0MBXE"
+    },
+    "errors": []
   }
 ]
