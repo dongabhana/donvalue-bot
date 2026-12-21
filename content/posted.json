@@ -1021,5 +1021,15 @@
       "youtube": "NlpsWI0MBXE"
     },
     "errors": []
+  },
+  {
+    "id": "h19-unused-leave",
+    "product": "안 쓴 연차 수당",
+    "campaign": "campaign_hook10",
+    "posted_at": "2026-12-21T21:23:29+09:00",
+    "results": {
+      "youtube": "Bg41wnPhnuA"
+    },
+    "errors": []
   }
 ]
