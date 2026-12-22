@@ -1031,5 +1031,15 @@
       "youtube": "Bg41wnPhnuA"
     },
     "errors": []
+  },
+  {
+    "id": "h20-phone-interest",
+    "product": "휴대폰 할부 이자",
+    "campaign": "campaign_hook10",
+    "posted_at": "2026-12-22T21:23:35+09:00",
+    "results": {
+      "youtube": "lNk899Xe30Q"
+    },
+    "errors": []
   }
 ]
