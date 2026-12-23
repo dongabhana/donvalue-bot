@@ -1552,7 +1552,9 @@
   },
   "promo-video-ttalkkak-b": {
     "youtube": {
-      "status": "in_flight"
+      "status": "done",
+      "id": "brzU8EN5RwU",
+      "at": "2026-12-23T16:55:28+09:00"
     }
   }
 }
