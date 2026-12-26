@@ -1071,5 +1071,15 @@
       "youtube": "vyTYHZdQpL8"
     },
     "errors": []
+  },
+  {
+    "id": "h24-gifticon-refund",
+    "product": "유효기간 지난 기프티콘",
+    "campaign": "campaign_hook10",
+    "posted_at": "2026-12-26T15:32:58+09:00",
+    "results": {
+      "youtube": "y-wijpjw3ag"
+    },
+    "errors": []
   }
 ]
