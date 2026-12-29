@@ -1101,5 +1101,15 @@
       "youtube": "HQXxPmsVzdA"
     },
     "errors": []
+  },
+  {
+    "id": "h04-tax-refund",
+    "product": "연말정산 환급의 정체",
+    "campaign": "campaign_hook10",
+    "posted_at": "2026-12-29T21:22:03+09:00",
+    "results": {
+      "youtube": "bcxSZbZ1AGs"
+    },
+    "errors": []
   }
 ]
