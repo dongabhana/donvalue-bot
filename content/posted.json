@@ -1111,5 +1111,15 @@
       "youtube": "bcxSZbZ1AGs"
     },
     "errors": []
+  },
+  {
+    "id": "h27-taxi-midnight",
+    "product": "택시 심야할증",
+    "campaign": "campaign_hook10",
+    "posted_at": "2026-12-30T21:22:24+09:00",
+    "results": {
+      "youtube": "PghLpEKN2ZE"
+    },
+    "errors": []
   }
 ]
