@@ -1121,5 +1121,15 @@
       "youtube": "PghLpEKN2ZE"
     },
     "errors": []
+  },
+  {
+    "id": "h28-miles-expire",
+    "product": "사라지는 항공 마일리지",
+    "campaign": "campaign_hook10",
+    "posted_at": "2026-12-31T21:21:49+09:00",
+    "results": {
+      "youtube": "b5QA63YHXwk"
+    },
+    "errors": []
   }
 ]
